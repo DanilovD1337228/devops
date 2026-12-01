@@ -1,0 +1,59 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '01-docker/**'
+      - '02-infra/**'
+      - '.github/workflows/deploy.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-main
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: установка ansible
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install "ansible-core==2.19.*"
+          .venv/bin/ansible-galaxy collection install -r 02-infra/ansible/requirements.yml
+
+      - name: ssh-ключ
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keygen -y -f ~/.ssh/id_ed25519 > ~/.ssh/id_ed25519.pub
+          ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: инвентарь
+        run: |
+          printf '[lab]\nlab1 ansible_host=%s ansible_user=%s\n' \
+            "${{ secrets.DEPLOY_HOST }}" "${{ secrets.DEPLOY_USER }}" \
+            > 02-infra/ansible/inventory.ini
+
+      - name: пароль vault
+        run: |
+          printf '%s' "${{ secrets.VAULT_PASSWORD }}" > ~/.vault_pass
+          chmod 600 ~/.vault_pass
+
+      - name: прогон плейбука
+        working-directory: 02-infra/ansible
+        env:
+          ANSIBLE_VAULT_PASSWORD_FILE: /home/runner/.vault_pass
+        run: ../../.venv/bin/ansible-playbook -i inventory.ini site.yml
+
+      - name: проверка, что сайт отвечает
+        run: curl -fsS "http://${{ secrets.DEPLOY_HOST }}/" | head -5
