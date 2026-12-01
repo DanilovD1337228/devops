@@ -15,12 +15,12 @@
 |---|---|---|---|
 | 00 | Linux: сервер, доступы, диски, процессы | — | в работе |
 | 01 | Docker + Compose | [01-docker/hello-nginx](01-docker/hello-nginx) | готово |
-| 02 | nginx: прокси, TLS, логи | — | в работе |
+| 02 | Ansible + nginx: сервер как код | [02-infra](02-infra/ansible) | готово |
 | 03 | Мониторинг: Prometheus + Grafana | — | план |
-| 04 | CI: сборка и деплой | [.github/workflows](.github/workflows) | в работе |
-| 05 | Ansible: настройка сервера | — | план |
+| 04 | CI: сборка образа | [.github/workflows](.github/workflows) | в работе |
+| 05 | CD: деплой по пушу | — | план |
 
 ## Дальше
 
-Следующий шаг — вынести Linux-часть в `00-linux`
-и довести CI до пуша образа в GHCR.
+Написать README для `02-infra`, добавить в CI проверку плейбука
+(`ansible-lint`, `yamllint`) и сделать деплой по пушу в `main`.
