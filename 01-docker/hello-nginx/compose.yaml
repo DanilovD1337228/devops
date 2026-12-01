@@ -3,7 +3,7 @@ services:
     image: hello-nginx:local
     build: .
     ports: 
-      - "8080:80/tcp"
+      - "127.0.0.1:8080:80"
   echo:
     image: hashicorp/http-echo:1.0.0
     command: 
