@@ -1,0 +1,9 @@
+- name: перезапуск ssh
+  ansible.builtin.service:
+    name: ssh
+    state: restarted
+
+- name: перезапуск nginx
+  ansible.builtin.service:
+    name: nginx
+    state: reloaded

@@ -1,0 +1,53 @@
+- name: загрузка nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+  
+- name: запуск nginx
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: yes
+
+- name: копирование конфигурации nginx
+  ansible.builtin.template:
+    src: templates/site.conf.j2
+    dest: /etc/nginx/sites-available/lab.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify:
+    - перезапуск nginx
+
+- name: создание симлинка для конфигурации nginx
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/lab.conf
+    dest: /etc/nginx/sites-enabled/lab.conf
+    state: link
+  notify:
+    - перезапуск nginx
+
+- name: удаление дефолтной конфигурации nginx
+  ansible.builtin.file:
+    path: /etc/nginx/sites-enabled/default
+    state: absent
+  notify:
+    - перезапуск nginx
+
+- name: создание site_root директории
+  ansible.builtin.file:
+    path: "{{site_root}}"
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: '0755'
+
+- name: создание index.html
+  ansible.builtin.copy:
+    dest: "{{site_root}}/index.html"
+    content: "<h1>оно работает!</h1>"
+    owner: www-data
+    group: www-data
+    mode: '0644'
+  notify:
+    - перезапуск nginx

@@ -1,0 +1,19 @@
+- name: установка docker
+  ansible.builtin.apt:
+    name: 
+      - docker.io
+      - docker-compose-v2
+      - docker-buildx
+    state: present
+  
+- name: добавление пользователя deploy в группу docker
+  ansible.builtin.user:
+    name: deploy
+    groups: docker
+    append: yes
+
+- name: запуск docker
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: yes

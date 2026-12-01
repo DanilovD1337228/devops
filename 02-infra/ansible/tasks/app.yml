@@ -1,0 +1,33 @@
+- name: создание каталога под приложение
+  ansible.builtin.file:
+    path: "{{site_root}}/app"
+    state: directory
+    owner: www-data
+    group: www-data
+    mode: '0755'
+
+
+- name: копирование файлов приложения
+  ansible.builtin.copy:
+    src: "{{ playbook_dir }}/../../01-docker/hello-nginx/{{ item }}"
+    dest: "{{ site_root }}/app/"
+  loop:
+    - compose.yaml
+    - Dockerfile
+    - site
+
+- name: создание .env для приложения
+  ansible.builtin.template:
+    src: templates/env.j2
+    dest: "{{ site_root }}/app/.env"
+    owner: root
+    group: root
+    mode: "0600"
+
+
+- name: запуск приложения
+  community.docker.docker_compose_v2:
+    project_src: "{{ site_root }}/app"
+    state: present
+    build: policy
+

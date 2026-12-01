@@ -1,0 +1,18 @@
+---
+- name: site
+  hosts: lab
+  become: true
+
+  tasks:
+    - import_tasks: tasks/users.yml
+    - import_tasks: tasks/common.yml
+    - import_tasks: tasks/ssh.yml
+    - import_tasks: tasks/firewall.yml
+    - import_tasks: tasks/nginx.yml
+    - import_tasks: tasks/docker.yml
+    - import_tasks: tasks/app.yml
+  
+  handlers:
+    - import_tasks: handlers/main.yml
+
+

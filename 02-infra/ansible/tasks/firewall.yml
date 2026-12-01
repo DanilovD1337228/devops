@@ -1,0 +1,19 @@
+- name: установка файрвола
+  ansible.builtin.apt:
+    name: ufw
+    state: present
+    
+- name: настройка файрвола
+  community.general.ufw:
+    rule: allow
+    port: "{{ item }}"
+    proto: tcp
+  loop:
+    - "22"
+    - "80"
+    - "443"
+
+
+- name: включить файрвол
+  community.general.ufw:
+    state: enabled
