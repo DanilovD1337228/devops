@@ -1,13 +1,13 @@
-
+---
 - name: создать пользователя
   ansible.builtin.user:
     name: "deploy"
     groups: sudo
-    append: yes
+    append: true
     shell: /bin/bash
 
 - name: добавить пользователя в sudoers
   community.general.sudoers:
     name: deploy
-    commands: ['ALL']
+    commands: ["ALL"]
     user: deploy

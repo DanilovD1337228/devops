@@ -1,3 +1,4 @@
+---
 - name: перезапуск ssh
   ansible.builtin.service:
     name: ssh

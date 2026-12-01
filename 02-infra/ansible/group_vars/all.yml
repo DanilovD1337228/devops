@@ -1,3 +1,4 @@
+---
 site_port: 80
 site_name: lab.local
 site_root: /var/www/lab

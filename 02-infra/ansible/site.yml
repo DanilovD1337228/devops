@@ -4,15 +4,21 @@
   become: true
 
   tasks:
-    - import_tasks: tasks/users.yml
-    - import_tasks: tasks/common.yml
-    - import_tasks: tasks/ssh.yml
-    - import_tasks: tasks/firewall.yml
-    - import_tasks: tasks/nginx.yml
-    - import_tasks: tasks/docker.yml
-    - import_tasks: tasks/app.yml
-  
+    - name: пользователи
+      import_tasks: tasks/users.yml
+    - name: базовые пакеты
+      import_tasks: tasks/common.yml
+    - name: ssh и ключи
+      import_tasks: tasks/ssh.yml
+    - name: файрвол
+      import_tasks: tasks/firewall.yml
+    - name: nginx
+      import_tasks: tasks/nginx.yml
+    - name: docker
+      import_tasks: tasks/docker.yml
+    - name: приложение
+      import_tasks: tasks/app.yml
+
   handlers:
-    - import_tasks: handlers/main.yml
-
-
+    - name: хендлеры
+      import_tasks: handlers/main.yml

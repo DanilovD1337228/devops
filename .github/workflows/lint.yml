@@ -1,0 +1,31 @@
+name: lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  ansible:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+
+      - name: установка линтеров
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install "ansible-core==2.19.*" ansible-lint yamllint
+
+      - name: коллекции
+        run: .venv/bin/ansible-galaxy collection install -r 02-infra/ansible/requirements.yml
+
+      - name: yamllint
+        run: .venv/bin/yamllint -c 02-infra/ansible/.yamllint 02-infra/ansible
+
+      - name: ansible-lint
+        working-directory: 02-infra/ansible
+        run: ../../.venv/bin/ansible-lint

@@ -1,0 +1,5 @@
+---
+profile: basic
+# файл зашифрован ansible-vault, yaml-правила к нему неприменимы
+exclude_paths:
+  - group_vars/lab/vault.yml

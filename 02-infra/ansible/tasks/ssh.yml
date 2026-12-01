@@ -1,11 +1,12 @@
+---
 - name: создание папки ssh для пользователя
   ansible.builtin.file:
     path: /home/deploy/.ssh
     state: directory
     owner: deploy
     group: deploy
-    mode: '0700'
-    
+    mode: "0700"
+
 - name: копирование публичного ключа
   ansible.posix.authorized_key:
     user: deploy
@@ -15,7 +16,7 @@
 - name: конфиг sshd
   ansible.builtin.copy:
     dest: /etc/ssh/sshd_config.d/00-hardening.conf
-    mode: '0644'
+    mode: "0644"
     content: |
       PasswordAuthentication no
       PermitRootLogin no

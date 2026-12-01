@@ -1,11 +1,11 @@
+---
 - name: создание каталога под приложение
   ansible.builtin.file:
-    path: "{{site_root}}/app"
+    path: "{{ site_root }}/app"
     state: directory
     owner: www-data
     group: www-data
-    mode: '0755'
-
+    mode: "0755"
 
 - name: копирование файлов приложения
   ansible.builtin.copy:
@@ -24,10 +24,8 @@
     group: root
     mode: "0600"
 
-
 - name: запуск приложения
   community.docker.docker_compose_v2:
     project_src: "{{ site_root }}/app"
     state: present
     build: policy
-
