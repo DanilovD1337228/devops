@@ -8,3 +8,9 @@
   ansible.builtin.service:
     name: nginx
     state: reloaded
+
+- name: пересборка приложения
+  community.docker.docker_compose_v2:
+    project_src: "{{ site_root }}/app"
+    state: present
+    build: always
