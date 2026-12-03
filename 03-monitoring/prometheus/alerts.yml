@@ -1,0 +1,11 @@
+groups:
+  - name: instance
+    rules:
+      - alert: InstanceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "инстанс {{ $labels.instance }} не отвечает" 
+          description: "Prometheus не может собрать метрики с {{ $labels.instance }} (job {{ $labels.job }} ) дольше минуты. Проверьте, что инстанс работает и доступен по сети."

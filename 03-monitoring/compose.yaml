@@ -11,6 +11,7 @@ services:
     volumes:
       - "./prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro"
       - "prometheus_data:/prometheus"
+      - "./prometheus/alerts.yml:/etc/prometheus/alerts.yml:ro"
     restart: unless-stopped
 
 
@@ -50,6 +51,19 @@ services:
       - GF_SECURITY_ADMIN_PASSWORD=${grafana_password}
     restart: unless-stopped
 
+  alertmanager:
+    image: prom/alertmanager:v0.35.1
+    ports:
+      - "127.0.0.1:9093:9093"
+    volumes:
+      - "./alertmanager/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"
+      - "alertmanager_data:/alertmanager"
+      - "./alertmanager/secrets:/etc/alertmanager/secrets:ro"
+    extra_hosts:
+      - "api.telegram.org:149.154.167.220"
+    restart: unless-stopped
+
 volumes:
   prometheus_data:
   grafana_data:
+  alertmanager_data:
