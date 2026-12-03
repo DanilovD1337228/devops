@@ -24,7 +24,7 @@ services:
     restart: unless-stopped
 
   cadvisor:
-    image: google/cadvisor:v0.61.1
+    image: ghcr.io/google/cadvisor:v0.61.1
     volumes:
       - "/:/rootfs:ro"
       - "/var/run:/var/run:ro"
@@ -36,5 +36,20 @@ services:
       - "--housekeeping_interval=15s"
     restart: unless-stopped
 
+  grafana:
+    image: grafana/grafana:13.2.7
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - "./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources:ro"
+      - "./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards:ro"
+      - "./grafana/dashboards:/var/lib/grafana/dashboards:ro"
+      - "grafana_data:/var/lib/grafana"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=${grafana_password}
+    restart: unless-stopped
+
 volumes:
   prometheus_data:
+  grafana_data:
