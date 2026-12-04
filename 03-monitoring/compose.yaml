@@ -49,6 +49,8 @@ services:
     environment:
       - GF_SECURITY_ADMIN_USER=admin
       - GF_SECURITY_ADMIN_PASSWORD=${grafana_password}
+      - GF_SERVER_ROOT_URL=http://${public_host}/grafana/
+      - GF_SERVER_SERVE_FROM_SUB_PATH=true
     restart: unless-stopped
 
   alertmanager:
